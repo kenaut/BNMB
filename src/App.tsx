@@ -5,6 +5,7 @@ import VerbTable from "./components/VerbTable";
 import SettingsScreen, { ModeSelectModal } from "./components/SettingsScreen";
 import { loadProgress, saveProgress } from "./storage/persistence";
 import type { PracticeMode } from "./storage/progress";
+import { useTheme } from "./theme/useTheme";
 
 type Tab = "home" | "learn" | "table" | "settings";
 
@@ -14,6 +15,7 @@ export default function App() {
   const [mode, setMode] = useState<PracticeMode | undefined>(
     () => loadProgress().practiceMode,
   );
+  const theme = useTheme();
 
   const chooseMode = (m: PracticeMode) => {
     saveProgress({ ...loadProgress(), practiceMode: m });
@@ -40,10 +42,14 @@ export default function App() {
         </TabButton>
       </nav>
 
-      {tab === "home" && <Training />}
-      {tab === "learn" && <LearnScreen />}
-      {tab === "table" && <VerbTable />}
-      {tab === "settings" && <SettingsScreen />}
+      <div key={tab} className="fade-slide-in">
+        {tab === "home" && <Training />}
+        {tab === "learn" && <LearnScreen />}
+        {tab === "table" && <VerbTable />}
+        {tab === "settings" && (
+          <SettingsScreen themeMode={theme.mode} onThemeChange={theme.changeTheme} />
+        )}
+      </div>
 
       {mode === undefined && <ModeSelectModal onChoose={chooseMode} />}
     </main>
