@@ -2,7 +2,12 @@
 
 开源的日语动词活用训练工具，类似多邻国的动词变形练习。纯前端静态应用，无需后端与账号，打开网页即可开始练习。
 
-在线体验：<https://kenaut.github.io/BNMB/>
+> [!IMPORTANT]
+> **网页端已迁移！**
+> 新仓库：[kenaut/BNMB-cuf](https://github.com/kenaut/BNMB-cuf)，新在线地址：<https://bnmb-apf.pages.dev/>
+> 本仓库（GitHub Pages 版）保留为旧版，后续功能更新在新仓库进行。旧站学习数据可在首页点「一键导出数据」，再到新站「设置 → 数据管理 → 导入数据」恢复。
+
+在线体验：<https://bnmb-apf.pages.dev/>（旧地址 <https://kenaut.github.io/BNMB/> 为历史版本）
 
 ## 功能特性
 
@@ -24,7 +29,8 @@
 
 ## 平台
 
-- **Web 版**：当前仓库，基于 React + TypeScript + Vite，部署于 GitHub Pages
+- **Web 版（推荐）**：[kenaut/BNMB-cuf](https://github.com/kenaut/BNMB-cuf)，部署于 Cloudflare Pages，在线地址 <https://bnmb-apf.pages.dev/>
+- **Web 版（旧）**：本仓库，部署于 GitHub Pages，仅保留为历史版本
 - **Android 版**：[kenaut/BNMB-android](https://github.com/kenaut/BNMB-android)
 
 ## 技术栈
