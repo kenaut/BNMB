@@ -1,11 +1,9 @@
 import { useRef, useState } from "react";
 import {
   clearProgress,
-  exportFileName,
-  loadProgress,
+  downloadProgressBackup,
   parseImport,
   saveProgress,
-  serializeProgress,
 } from "../storage/persistence";
 
 type Status = { type: "ok" | "error"; text: string } | null;
@@ -16,16 +14,9 @@ export default function DataSettings({ onChanged }: { onChanged: () => void }) {
   const fileRef = useRef<HTMLInputElement>(null);
 
   const handleExport = () => {
-    try {
-      const blob = new Blob([serializeProgress(loadProgress())], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = exportFileName();
-      a.click();
-      URL.revokeObjectURL(url);
+    if (downloadProgressBackup()) {
       setStatus({ type: "ok", text: "已导出备份文件。" });
-    } catch {
+    } else {
       setStatus({ type: "error", text: "导出失败，请重试。" });
     }
   };

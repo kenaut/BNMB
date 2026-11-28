@@ -112,3 +112,19 @@ export function exportFileName(now: Date = new Date()): string {
 export function serializeProgress(progress: UserProgress): string {
   return JSON.stringify(progress, null, 2);
 }
+
+/** 触发浏览器下载当前进度备份；返回是否成功发起下载 */
+export function downloadProgressBackup(): boolean {
+  try {
+    const blob = new Blob([serializeProgress(loadProgress())], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = exportFileName();
+    a.click();
+    URL.revokeObjectURL(url);
+    return true;
+  } catch {
+    return false;
+  }
+}
